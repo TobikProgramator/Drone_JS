@@ -17,7 +17,7 @@ document.getElementById('gpsForm').addEventListener('submit', function(event) {
 
     if (startLat < -90 || startLat > 90 || endLat < -90 || endLat > 90 ||
         startLon < -180 || startLon > 180 || endLon < -180 || endLon > 180) {
-        alert('Invalid GPS coordinates.');
+        alert('Invalid GPS Coordinates.');
         return;
     }
 
