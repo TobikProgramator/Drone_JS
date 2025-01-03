@@ -1,0 +1,48 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    text-align: center;
+    background-image: url("https://static.vecteezy.com/system/resources/previews/001/991/066/non_2x/drone-flying-in-the-sunset-free-photo.jpg");
+    background-size: cover;
+}
+
+form {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+label, input, button {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+}
+
+input, button {
+    padding: 8px;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    width: 105%;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 1.2em;
+    opacity: 0;
+    animation: fadeIn 1s ease-in forwards;
+    text-shadow: 2px 2px 4px #45a049;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
