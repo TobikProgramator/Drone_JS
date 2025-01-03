@@ -7,6 +7,7 @@ document.getElementById('gpsForm').addEventListener('submit', function(event) {
     const endLon = parseFloat(document.getElementById('endLon').value);
     const pathLength = parseFloat(document.getElementById('pathLength').value);
     const timeOfInterest = parseFloat(document.getElementById('timeOfInterest').value);
+
     const totalTime = pathLength / 2; // Using pathLength to calculate totalTime
 
     if (timeOfInterest > totalTime) {
@@ -20,7 +21,7 @@ document.getElementById('gpsForm').addEventListener('submit', function(event) {
         return;
     }
 
-    const { targetLat, targetLon } = calculateGpsPosition(startLat, startLon, endLat, endLon, totalTime, timeOfInterest);
+    const { targetLat, targetLon } = calculateGpsPosition(startLat, startLon, endLat, endLon, pathLength, totalTime, timeOfInterest);
     const { formattedLat, formattedLon } = formatCoordinates(targetLat, targetLon);
 
     const resultElement = document.getElementById('result');
@@ -31,37 +32,32 @@ document.getElementById('gpsForm').addEventListener('submit', function(event) {
     resultElement.style.animation = null;
 });
 
-function calculateTotalTime(startLat, startLon, endLat, endLon) {
-    const distance = calculateDistance(startLat, startLon, endLat, endLon);
-    const speed = 2; // Konstantní rychlost 2 m/s
-    return distance / speed;
-}
-
 function calculateDistance(lat1, lon1, lat2, lon2) {
-    const R = 6371e3; // poloměr Země v metrech
-    const x = (lon2 - lon1) * Math.cos((lat1 + lat2) / 2 * Math.PI / 180); // rozdíl v zeměpisné délce v radiánech
-    const y = (lat2 - lat1); // rozdíl v zeměpisné šířce v radiánech
-    return Math.sqrt(x * x + y * y) * R * Math.PI / 180; // vzdálenost mezi dvěma body na povrchu Země
+    const R = 6371e3; // Earth's radius in meters
+    const x = (lon2 - lon1) * Math.cos((lat1 + lat2) / 2 * Math.PI / 180); // Difference in longitude in radians
+    const y = (lat2 - lat1); // Difference in latitude in radians
+    return Math.sqrt(x * x + y * y) * R * Math.PI / 180; // Distance between two points on Earth's surface
 }
 
-function calculateGpsPosition(startLat, startLon, endLat, endLon, totalTime, timeOfInterest) {
-    const dx = endLon - startLon; // Směrový vektor v délkovém směru
-    const dy = endLat - startLat; // Směrový vektor v šířkovém směru
+function calculateGpsPosition(startLat, startLon, endLat, endLon, pathLength, totalTime, timeOfInterest) {
+    const distance = calculateDistance(startLat, startLon, endLat, endLon);
+    const fractionOfPath = (timeOfInterest / totalTime) * (pathLength / distance);
 
-    const t = timeOfInterest / totalTime; // Poměr času zájmu k celkovému času
+    const dx = endLon - startLon; // Direction vector in longitude
+    const dy = endLat - startLat; // Direction vector in latitude
 
-    const targetLon = startLon + t * dx; // Cílová zeměpisná délka, parametrická rovnice
-    const targetLat = startLat + t * dy; // Cílová zeměpisná šířka, parametrická rovnice
+    const targetLon = startLon + fractionOfPath * dx; // Target longitude, parametric equation
+    const targetLat = startLat + fractionOfPath * dy; // Target latitude, parametric equation
 
     return { targetLat, targetLon };
 }
 
 function formatCoordinates(lat, lon) {
-    const latDirection = lat >= 0 ? 'N' : 'S'; // Směr zeměpisné šířky
-    const lonDirection = lon >= 0 ? 'E' : 'W'; // Směr zeměpisné délky
+    const latDirection = lat >= 0 ? 'N' : 'S'; // Latitude direction
+    const lonDirection = lon >= 0 ? 'E' : 'W'; // Longitude direction
 
-    const formattedLat = `${Math.abs(lat).toFixed(7)}${latDirection}`; // Formátovaná zeměpisná šířka
-    const formattedLon = `${Math.abs(lon).toFixed(7)}${lonDirection}`; // Formátovaná zeměpisná délka
+    const formattedLat = `${Math.abs(lat).toFixed(7)}${latDirection}`; // Formatted latitude
+    const formattedLon = `${Math.abs(lon).toFixed(7)}${lonDirection}`; // Formatted longitude
 
     return { formattedLat, formattedLon };
 }
