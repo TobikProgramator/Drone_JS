@@ -13,7 +13,7 @@ Tento projekt vypočítává GPS pozici dronu v konkrétním čase během jeho l
 4. **Validace**: Skript zkontroluje, zda čas zájmu není větší než celkový čas nebo zda jsou GPS souřadnice platné. Pokud některá validace selže, zobrazí se upozornění a skript ukončí provádění.
 
 5. **Výpočet GPS pozice**:
-    - **Výpočet vzdálenosti**: Funkce `calculateDistance` vypočítá vzdálenost mezi počátečními a koncovými souřadnicemi pomocí Haversinovy formule.
+    - **Výpočet vzdálenosti**: Funkce `calculateDistance` vypočítá vzdálenost mezi počátečními a koncovými souřadnicemi pomocí parametrických rovnic.
     - **Výpočet pozice**: Funkce `calculateGpsPosition` vypočítá GPS pozici v čase zájmu na základě počátečních a koncových souřadnic, celkového času a času zájmu.
 
 6. **Formátování souřadnic**: Funkce `formatCoordinates` formátuje vypočítané GPS souřadnice do čitelného formátu s indikátory směru (N, S, E, W).
