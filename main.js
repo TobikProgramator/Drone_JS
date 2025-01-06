@@ -7,7 +7,6 @@ document.getElementById('gpsForm').addEventListener('submit', function(event) {
     const endLon = parseFloat(document.getElementById('endLon').value);
     const pathLength = parseFloat(document.getElementById('pathLength').value);
     const timeOfInterest = parseFloat(document.getElementById('timeOfInterest').value);
-
     const totalTime = pathLength / 2; // Using pathLength to calculate totalTime
 
     if (timeOfInterest > totalTime) {
