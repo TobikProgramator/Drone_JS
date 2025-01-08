@@ -16,6 +16,10 @@ Tento projekt vypočítává GPS pozici dronu v konkrétním čase během jeho l
     - **Výpočet vzdálenosti**: Funkce `calculateDistance` vypočítá vzdálenost mezi počátečními a koncovými souřadnicemi pomocí parametrických rovnic.
     - **Výpočet pozice**: Funkce `calculateGpsPosition` vypočítá GPS pozici v čase zájmu na základě počátečních a koncových souřadnic, celkového času a času zájmu.
 
+6. **Výpočet finálních souřadnic**:
+   - **Výpočet kolmého vektoru**: Funkce `calculateFinalPositionAfterTurn` vypočítá směrový vektor a převede ho na kolmý.
+   - Pomocí kolmého vektoru funkce počítá nové geografické souřadnice po posunutí o danou vzdálenost v kolmém směru k původnímu směru.
+
 6. **Formátování souřadnic**: Funkce `formatCoordinates` formátuje vypočítané GPS souřadnice do čitelného formátu s indikátory směru (N, S, E, W).
 
 7. **Zobrazení výsledku**: Formátované GPS souřadnice jsou zobrazeny v divu `result` s animací fade-in.

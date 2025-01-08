@@ -21,7 +21,8 @@ document.getElementById('gpsForm').addEventListener('submit', function(event) {
     }
 
     const { targetLat, targetLon } = calculateGpsPosition(startLat, startLon, endLat, endLon, pathLength, totalTime, timeOfInterest);
-    const { formattedLat, formattedLon } = formatCoordinates(targetLat, targetLon);
+    const { finalLat, finalLon } = calculateFinalPositionAfterTurn(targetLat, targetLon, 80);
+    const { formattedLat, formattedLon } = formatCoordinates(finalLat, finalLon);
 
     const resultElement = document.getElementById('result');
     resultElement.innerText = `GPS Coordinates: ${formattedLat}, ${formattedLon}`;
@@ -51,12 +52,38 @@ function calculateGpsPosition(startLat, startLon, endLat, endLon, pathLength, to
     return { targetLat, targetLon };
 }
 
+function calculateFinalPositionAfterTurn(targetLat, targetLon, distance) {
+    const R = 6371e3; // Earth's radius in meters
+
+    // Convert target coordinates to radians
+    const lat1 = targetLat * Math.PI / 180;
+    const lon1 = targetLon * Math.PI / 180;
+
+    // Calculate the direction vector (dx, dy)
+    const dx = Math.cos(lat1) * Math.cos(lon1);
+    const dy = Math.cos(lat1) * Math.sin(lon1);
+
+    // Calculate the perpendicular vector (dy, -dx)
+    const perpDx = dy;
+    const perpDy = -dx;
+
+    // Calculate the new latitude and longitude
+    const lat2 = lat1 + (distance / R) * perpDy;
+    const lon2 = lon1 + (distance / R) * perpDx / Math.cos(lat1);
+
+    // Convert back to degrees
+    const finalLat = lat2 * 180 / Math.PI;
+    const finalLon = lon2 * 180 / Math.PI;
+
+    return { finalLat, finalLon };
+}
+
 function formatCoordinates(lat, lon) {
     const latDirection = lat >= 0 ? 'N' : 'S'; // Latitude direction
     const lonDirection = lon >= 0 ? 'E' : 'W'; // Longitude direction
 
-    const formattedLat = `${Math.abs(lat).toFixed(7)}${latDirection}`; // Formatted latitude
-    const formattedLon = `${Math.abs(lon).toFixed(7)}${lonDirection}`; // Formatted longitude
+    const formattedLat = `${Math.abs(lat).toFixed(8)}${latDirection}`; // Formatted latitude
+    const formattedLon = `${Math.abs(lon).toFixed(8)}${lonDirection}`; // Formatted longitude
 
     return { formattedLat, formattedLon };
 }
